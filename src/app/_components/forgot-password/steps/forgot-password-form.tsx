@@ -1,6 +1,6 @@
 'use client';
 import { resetPassword } from '@/actions/auth/reset-password';
-import { Button, Field, FieldGroup, FieldLabel, Input } from '@/components';
+import { Button, Field, FieldGroup, FieldLabel, TextField } from '@/components';
 import { toast } from '@/components/ui/toast';
 import { useTransition } from 'react';
 import { useForm } from 'react-hook-form';
@@ -33,8 +33,10 @@ export function ForgotPasswordForm({ nextStep }: Props) {
             <form onSubmit={form.handleSubmit(onSubmit)} className="w-full px-8">
                 <FieldGroup>
                     <Field>
-                        <FieldLabel htmlFor="fieldgroup-email" className="text-zinc-300 font-mono text-xs">Email</FieldLabel>
-                        <Input
+                        <FieldLabel htmlFor="fieldgroup-email" className="text-zinc-300 font-mono text-xs">
+                            Email
+                        </FieldLabel>
+                        <TextField
                             id="fieldgroup-email"
                             type="email"
                             placeholder="name@example.com"
@@ -43,7 +45,11 @@ export function ForgotPasswordForm({ nextStep }: Props) {
                         />
                     </Field>
                     <Field orientation="vertical" className="px-0 pt-2">
-                        <Button type="submit" disabled={transition} className="w-full font-semibold bg-zinc-100 text-zinc-900 hover:bg-zinc-200 transition-colors">
+                        <Button
+                            type="submit"
+                            disabled={transition}
+                            className="w-full font-semibold bg-zinc-100 text-zinc-900 hover:bg-zinc-200 transition-colors"
+                        >
                             {transition ? 'Sending...' : 'Send Email'}
                         </Button>
                     </Field>

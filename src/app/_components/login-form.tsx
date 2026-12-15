@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
-import { Button, Field, FieldGroup, FieldLabel, Input } from '../../components';
+import { Button, Field, FieldGroup, FieldLabel, TextField } from '../../components';
 interface Props {
     oauthParams?: OauthQueryParams;
     type: 'oauth-login' | 'default';
@@ -24,8 +24,9 @@ export function LoginForm({ oauthParams, type }: Props) {
         setStartTransition(async () => {
             try {
                 if (type === 'default') {
-                    await loginAuth(data);
-                    return route.push('/dashboard');
+                    const { mfa } = await loginAuth(data);
+                    if (mfa) return route.push('/mfa/totp/verify');
+                    return route.push('/home');
                 }
                 if (type === 'oauth-login' && OauthQueryParamsSchema.safeParse(oauthParams).success) {
                     return await loginOauth({ ...data, params: oauthParams! });
@@ -48,13 +49,13 @@ export function LoginForm({ oauthParams, type }: Props) {
         <form onSubmit={form.handleSubmit(onSubmit)}>
             <FieldGroup className="gap-5 items-center p-8">
                 <h1 className="text-xl font-bold font-mono text-zinc-100 text-center tracking-tight">
-                    Sign in to your account
+                    Acesse sua conta
                 </h1>
                 <Field>
                     <FieldLabel htmlFor="fieldgroup-email" className="text-zinc-300 font-mono text-xs">
-                        Email
+                        E-mail
                     </FieldLabel>
-                    <Input
+                    <TextField
                         id="fieldgroup-email"
                         type="email"
                         placeholder="name@example.com"
@@ -63,9 +64,9 @@ export function LoginForm({ oauthParams, type }: Props) {
                 </Field>
                 <Field>
                     <FieldLabel htmlFor="fieldgroup-password" className="text-zinc-300 font-mono text-xs">
-                        Password
+                        Senha
                     </FieldLabel>
-                    <Input
+                    <TextField
                         id="fieldgroup-password"
                         placeholder="********"
                         type="password"
@@ -77,7 +78,7 @@ export function LoginForm({ oauthParams, type }: Props) {
                             href="/forgot-password"
                             className="text-right text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors"
                         >
-                            Forgot Password?
+                            Esqueceu sua senha?
                         </Link>
                     </div>
                 </Field>
@@ -87,14 +88,14 @@ export function LoginForm({ oauthParams, type }: Props) {
                         disabled={transition || !form.formState.isValid}
                         className="w-full font-semibold bg-zinc-100 text-zinc-900 hover:bg-zinc-200 transition-colors"
                     >
-                        {transition ? 'Loading...' : 'Submit'}
+                        {transition ? 'Entrando...' : 'Entrar'}
                     </Button>
                     <div className="w-full text-center mt-3">
                         <Link
                             href="/register"
                             className="text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors"
                         >
-                            Register Now
+                            Criar uma conta
                         </Link>
                     </div>
                 </Field>

@@ -10,9 +10,14 @@ export interface LoginResponse {
     refresh_token: string;
     expiresAt: string;
 }
-export const loginAuth = async ({ email, password }: LoginPayload): Promise<void> => {
+export interface LoginMFAResponse {
+    mfa_access_token: string;
+    mfa_required: boolean;
+    mfa_available: string[];
+}
+export const loginAuth = async ({ email, password }: LoginPayload): Promise<{ mfa: boolean }> => {
     try {
-        const response = await api.post('/login', {
+        const response = await api.post<LoginResponse | LoginMFAResponse>('/login', {
             email,
             password,
         });
@@ -22,7 +27,7 @@ export const loginAuth = async ({ email, password }: LoginPayload): Promise<void
         if (response.status !== 200) {
             throw new Error('Email or password incorrect');
         }
-        if (response.data && response.data.access_token) {
+        if (response.data && Object.hasOwn(response.data, 'access_token')) {
             const { access_token, refresh_token, expiresAt } = response.data as LoginResponse;
             const cookiesStore = await cookies();
             cookiesStore.set('access_token', access_token, {
@@ -37,8 +42,19 @@ export const loginAuth = async ({ email, password }: LoginPayload): Promise<void
                 expires: new Date(expiresAt),
             });
         }
+        if (response.data && Object.hasOwn(response.data, 'mfa_access_token')) {
+            const { mfa_access_token } = response.data as LoginMFAResponse;
+            const cookiesStore = await cookies();
+            cookiesStore.set('mfa_access_token', mfa_access_token, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'lax',
+            });
+        }
+        return {
+            mfa: Object.hasOwn(response.data, 'mfa_required'),
+        };
     } catch (error) {
         throw new Error('Email or password incorrect', { cause: error });
     }
-    return;
 };

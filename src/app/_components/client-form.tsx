@@ -2,7 +2,8 @@
 
 import { createClient } from '@/actions/client/create';
 import { ClientSchema, ClientSchemaType } from '@/actions/client/schema/client.schema';
-import { Button, Field, FieldGroup, FieldLabel, Input, Select } from '@/components';
+import { Button, Field, FieldGroup, FieldLabel, TextField } from '@/components';
+import { Select } from '@/components/select';
 import { toast } from '@/components/ui/toast';
 import { PlusCircle, TrashIcon } from 'lucide-react';
 import { useState, useTransition } from 'react';
@@ -66,7 +67,7 @@ export const ClientForm = (): React.ReactElement => {
                     <FieldLabel htmlFor="fieldgroup-name" className="text-zinc-300 font-mono text-xs">
                         Client Name
                     </FieldLabel>
-                    <Input
+                    <TextField
                         id="fieldgroup-name"
                         type="text"
                         placeholder="ACME Client"
@@ -81,7 +82,7 @@ export const ClientForm = (): React.ReactElement => {
                     <div className="max-h-52 overflow-y-auto overflow-x-hidden flex flex-col gap-2">
                         {Array.from({ length: countRedirects }).map((_, index) => (
                             <div className="flex  gap-1 justify-center items-center" key={index}>
-                                <Input
+                                <TextField
                                     id={'fieldgroup-redirect-' + index}
                                     type="text"
                                     placeholder="https://acme.com/callback"
@@ -91,7 +92,7 @@ export const ClientForm = (): React.ReactElement => {
                                 {index === countRedirects - 1 && countRedirects < 4 ? (
                                     <Button
                                         variant="outline"
-                                        size="icon"
+                                        size="sm"
                                         onClick={() => setCountRedirects(countRedirects + 1)}
                                     >
                                         <PlusCircle className="w-6 h-6" color="green" />
@@ -99,7 +100,7 @@ export const ClientForm = (): React.ReactElement => {
                                 ) : (
                                     <Button
                                         variant="outline"
-                                        size="icon"
+                                        size="sm"
                                         onClick={() => setCountRedirects(countRedirects - 1)}
                                     >
                                         <TrashIcon className="w-6 h-6" color="red" />
@@ -134,7 +135,7 @@ export const ClientForm = (): React.ReactElement => {
                     <div className="flex flex-col gap-2 max-h-52 overflow-y-auto overflow-x-hidden">
                         {Array.from({ length: countScopes }).map((_, index) => (
                             <div className="flex gap-1 justify-center items-center" key={index}>
-                                <Input
+                                <TextField
                                     id={'fieldgroup-scopes-' + index}
                                     type="text"
                                     placeholder="profile"
@@ -144,7 +145,7 @@ export const ClientForm = (): React.ReactElement => {
                                 {index === countScopes - 1 && countScopes < 4 ? (
                                     <Button
                                         variant="outline"
-                                        size="icon"
+                                        size="sm"
                                         onClick={() => setCountScopes(countScopes + 1)}
                                         title="Add Scope"
                                     >
@@ -153,7 +154,7 @@ export const ClientForm = (): React.ReactElement => {
                                 ) : (
                                     <Button
                                         variant="outline"
-                                        size="icon"
+                                        size="sm"
                                         onClick={() => setCountScopes(countScopes - 1)}
                                         title="Remove Scope"
                                     >
@@ -165,7 +166,7 @@ export const ClientForm = (): React.ReactElement => {
                     </div>
                 </Field>
                 <Field orientation="horizontal" className="w-full gap-1 pl-1">
-                    <Input
+                    <TextField
                         id="fieldgroup-confidential"
                         type="checkbox"
                         className="w-4 h-4"

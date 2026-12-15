@@ -1,7 +1,7 @@
 'use client';
 import { newPassword } from '@/actions/auth/new-password';
 import { PasswordSchema } from '@/actions/auth/schema/password.schema';
-import { Button, Field, FieldGroup, FieldLabel, Input } from '@/components';
+import { Button, Field, FieldGroup, FieldLabel, TextField } from '@/components';
 import { PasswordRules } from '@/components/password-rules';
 import { toast } from '@/components/ui/toast';
 import { useRouter } from 'next/navigation';
@@ -54,13 +54,17 @@ export function NewPasswordForm({ code }: Props): React.ReactElement {
             <form onSubmit={form.handleSubmit(onSubmit)} className="w-full px-8">
                 <FieldGroup className="px-0">
                     <Field>
-                        <FieldLabel htmlFor="fieldgroup-password" className="text-zinc-300 font-mono text-xs">Password</FieldLabel>
-                        <Input id="fieldgroup-password" type="password" {...form.register('password')} required />
+                        <FieldLabel htmlFor="fieldgroup-password" className="text-zinc-300 font-mono text-xs">
+                            Password
+                        </FieldLabel>
+                        <TextField id="fieldgroup-password" type="password" {...form.register('password')} required />
                         <PasswordRules password={password} />
                     </Field>
                     <Field>
-                        <FieldLabel htmlFor="fieldgroup-confirm-password" className="text-zinc-300 font-mono text-xs">Confirm Password</FieldLabel>
-                        <Input
+                        <FieldLabel htmlFor="fieldgroup-confirm-password" className="text-zinc-300 font-mono text-xs">
+                            Confirm Password
+                        </FieldLabel>
+                        <TextField
                             id="fieldgroup-confirm-password"
                             type="password"
                             {...form.register('confirmPassword')}
@@ -69,7 +73,11 @@ export function NewPasswordForm({ code }: Props): React.ReactElement {
                         />
                     </Field>
                     <Field orientation="vertical" className="px-0 pt-2">
-                        <Button type="submit" disabled={disabledButton} className="w-full font-semibold bg-zinc-100 text-zinc-900 hover:bg-zinc-200 transition-colors">
+                        <Button
+                            type="submit"
+                            disabled={disabledButton}
+                            className="w-full font-semibold bg-zinc-100 text-zinc-900 hover:bg-zinc-200 transition-colors"
+                        >
                             {transiction ? 'Changing Password...' : 'Change Password'}
                         </Button>
                     </Field>
