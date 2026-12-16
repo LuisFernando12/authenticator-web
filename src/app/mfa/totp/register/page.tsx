@@ -6,13 +6,15 @@ import { authStories } from '@/components/auth-stories';
 import { RenderSvg } from '@/components/render-svg';
 import { toast } from '@/components/ui/toast';
 import { RotateCw } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 export default function MFARegisterPage() {
     const SECONDS_TO_EXPIRE_QR_CODE = 300;
+    const navigate = useRouter();
     const [qrCode, setQrCode] = useState<string | null>(null);
     const expirationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    const startQRCodeExpirationTimer = useCallback((): ReturnType<typeof setTimeout> => {
+    const startQRCodeExpirationTimer = useCallback((): void => {
         if (expirationTimer.current) clearTimeout(expirationTimer.current);
         expirationTimer.current = setTimeout(() => {
             setQrCode(null);
@@ -21,17 +23,24 @@ export default function MFARegisterPage() {
     const generateQRCode = useCallback(async (): Promise<void> => {
         try {
             const data = await TotpGenerateQRCode();
+            if (typeof data !== 'string' && typeof data === 'object' && Object.hasOwn(data, 'message')) {
+                toast.add({
+                    type: 'error',
+                    description: data.message,
+                    timeout: 5000,
+                });
+                return navigate.back();
+            }
             setQrCode(data);
             startQRCodeExpirationTimer();
-        } catch (error) {
-            console.error('Failed to fetch QR code', (error instanceof Error && error.message) || '');
+        } catch {
             toast.add({
                 type: 'error',
                 description: 'Failed to fetch QR code',
                 timeout: 5000,
             });
         }
-    }, [startQRCodeExpirationTimer]);
+    }, [startQRCodeExpirationTimer, navigate]);
 
     useEffect(() => {
         (async () => await generateQRCode())();
