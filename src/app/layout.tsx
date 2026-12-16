@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html
-            lang="en"
+            lang="pt-BR"
             className={`${geistSans.className} ${geistMono.className} dark scroll-smooth antialiased`}
             data-scroll-behavior="smooth"
         >

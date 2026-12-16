@@ -1,10 +1,12 @@
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
+'use client';
+import { requireAuthOrMFAToken } from '@/feature/auth/authenticate';
+import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
 
-export default async function ProtectedLayout({ children }: { children: React.ReactNode }) {
-    const cookie = await cookies();
-    if (!cookie.has('mfa_access_token')) {
-        redirect('/login');
-    }
+export default function ProtectedLayout({ children }: { children: React.ReactNode }) {
+    const pathname = usePathname();
+    useEffect(() => {
+        (async () => await requireAuthOrMFAToken(pathname))();
+    }, [pathname]);
     return <>{children}</>;
 }

@@ -21,23 +21,22 @@ export function UserForm() {
     const enableButton =
         Object.values(form ?? {}).every((value) => value !== '' && value !== undefined) &&
         form?.password === form?.confirmPassword;
-    const changeForm = (event: React.ChangeEvent<HTMLTextFieldElement>) => {
-        const TextFieldName = event.target.name === 'confirm-password' ? 'confirmPassword' : event.target.name;
-        if (TextFieldName !== 'confirmPassword') {
-        }
+    const changeForm = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const fieldName = event.target.name === 'confirm-password' ? 'confirmPassword' : event.target.name;
         setForm({
             ...form,
-            [TextFieldName]: event.target.value,
+            [fieldName]: event.target.value,
         });
     };
     return (
         <form action={formAction}>
-            <FieldGroup className="w-full h-11/12 rounded-b-2xl flex flex-col gap-5 items-center px-8 py-4">
-                <h1 className="text-xl font-bold font-mono text-zinc-100 mt-2 text-center tracking-tight">
-                    Crie sua conta
-                </h1>
+            <FieldGroup className="w-full gap-5 p-0">
+                <div className="mb-1">
+                    <h1 className="text-3xl font-semibold tracking-tight text-ink">Crie sua conta</h1>
+                    <p className="mt-2 text-sm text-muted">Configure sua identidade para começar.</p>
+                </div>
                 <Field>
-                    <FieldLabel htmlFor="fieldgroup-username" className="text-zinc-300 font-mono text-xs">
+                    <FieldLabel htmlFor="fieldgroup-username" className="text-xs font-medium text-muted">
                         Nome
                     </FieldLabel>
                     <TextField
@@ -49,12 +48,12 @@ export function UserForm() {
                         onChange={changeForm}
                     />
                     {state.errors?.name && (
-                        <span className="text-red-400 font-mono text-xs ml-2 mt-1">{state.errors.name}</span>
+                        <span className="ml-2 mt-1 text-xs text-danger">{state.errors.name.join(', ')}</span>
                     )}
                 </Field>
                 <Field>
-                    <FieldLabel htmlFor="fieldgroup-email" className="text-zinc-300 font-mono text-xs">
-                        Email
+                    <FieldLabel htmlFor="fieldgroup-email" className="text-xs font-medium text-muted">
+                        E-mail
                     </FieldLabel>
                     <TextField
                         id="fieldgroup-email"
@@ -66,11 +65,11 @@ export function UserForm() {
                         onChange={changeForm}
                     />
                     {state.errors?.email && (
-                        <span className="text-red-400 font-mono text-xs ml-2 mt-1">{state.errors.email}</span>
+                        <span className="ml-2 mt-1 text-xs text-danger">{state.errors.email.join(', ')}</span>
                     )}
                 </Field>
                 <Field>
-                    <FieldLabel htmlFor="fieldgroup-password" className="text-zinc-300 font-mono text-xs">
+                    <FieldLabel htmlFor="fieldgroup-password" className="text-xs font-medium text-muted">
                         Senha
                     </FieldLabel>
                     <TextField
@@ -84,7 +83,7 @@ export function UserForm() {
                     <PasswordRules password={form.password || ''} />
                 </Field>
                 <Field>
-                    <FieldLabel htmlFor="fieldgroup-confirm-password" className="text-zinc-300 font-mono text-xs">
+                    <FieldLabel htmlFor="fieldgroup-confirm-password" className="text-xs font-medium text-muted">
                         Confirmar senha
                     </FieldLabel>
                     <TextField
@@ -100,11 +99,7 @@ export function UserForm() {
                     )}
                 </Field>
                 <Field orientation="vertical" className="py-4 w-full">
-                    <Button
-                        type="submit"
-                        disabled={isPending || !enableButton}
-                        className="w-full font-semibold bg-zinc-100 text-zinc-900 hover:bg-zinc-200 transition-colors"
-                    >
+                    <Button type="submit" disabled={isPending || !enableButton} className="w-full">
                         {isPending ? 'Criando conta...' : 'Criar conta'}
                     </Button>
                 </Field>

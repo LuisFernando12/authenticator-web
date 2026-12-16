@@ -7,5 +7,5 @@ export async function GET(request: Request): Promise<NextResponse> {
         cookiesStore.delete('access_token');
         cookiesStore.delete('refresh_token');
     }
-    return NextResponse.redirect(new URL('/login', request.url));
+    return NextResponse.redirect(new URL('/', request.url));
 }

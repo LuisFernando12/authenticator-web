@@ -1,48 +1,47 @@
 import { Button } from '@/components';
-import { Card } from '@/components/card';
+import { AuthLayout } from '@/components/auth-layout';
+import { authStories } from '@/components/auth-stories';
 import { Check } from 'lucide-react';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 
-export const metadata: Metadata = { title: 'Perfil' };
-export default async function HomePage() {
+export const metadata: Metadata = { title: 'Sessão | Authenticator' };
+
+export default function HomePage() {
     return (
-        <section className="w-full min-h-screen bg-background flex gap-6 p-6">
-            <Card
-                subtitle="Sua identidade, sob seu controle"
-                title="Segurança que acompanha você."
-                text="Gerencie seus acessos com transparência e mantenha suas contas protegidas."
-                bottomText={['Proteção ativa em todos os seus dispositivos']}
-            />
-
-            <section className="flex flex-col gap-4">
-                <div className="flex flex-col">
-                    <div className="bg-[#053345] w-10 h-10 rounded-md p-2.5 flex items-center justify-center">
-                        <Check color="#00d2ef" />
-                    </div>
-                    <h3>AUTENTICAÇÃO CONCLUÍDA</h3>
-                    <h2>Você está conectado.</h2>
-                    <p>Sua identidade foi confirmada e a sessão está pronta</p>
-                    <div className=" flex gap-3 items-center">
-                        <div className="w-2 h-2 rounded-full bg-accent"></div>
-                        <span>Sessão protegida com autenticação segura</span>
-                    </div>
-                </div>
-
-                <div className="flex flex-col">
-                    <strong>Dispositivo atual</strong>
-                    <span>Navegador seguro · Agora </span>
-                </div>
-
-                <div className="flex flex-col gap-3">
-                    <Button size="lg">Voltar ao inicio</Button>
-                    <Button variant="secondary" size="lg">
+        <AuthLayout story={authStories.session}>
+            <div className="mb-6 grid h-14 w-14 place-items-center rounded-2xl bg-accent-soft text-accent">
+                <Check className="h-7 w-7" aria-hidden="true" />
+            </div>
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-[.14em] text-accent">Autenticação concluída</p>
+            <h1 className="text-3xl font-semibold tracking-tight text-ink">Você está conectado.</h1>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+                Sua identidade foi confirmada e a sessão está pronta para uso.
+            </p>
+            <div className="my-5 flex items-center gap-3 text-sm text-muted">
+                <span className="h-2 w-2 rounded-full bg-success" /> Sessão protegida com autenticação segura
+            </div>
+            <div className="mb-5 rounded-xl border border-line bg-surface p-4">
+                <strong className="text-sm text-ink">Dispositivo atual</strong>
+                <p className="mt-1 text-xs text-muted">Navegador seguro · Agora</p>
+            </div>
+            <div className="grid gap-3">
+                <Link href="#">
+                    <Button size="lg" className="w-full">
+                        Voltar ao início
+                    </Button>
+                </Link>
+                <Link href="/mfa/totp/register">
+                    <Button variant="secondary" size="lg" className="w-full">
                         Configurar MFA com TOTP
                     </Button>
-                    <Button variant="secondary" size="lg">
+                </Link>
+                <Link href="/client">
+                    <Button variant="secondary" size="lg" className="w-full">
                         Cadastrar client OAuth
                     </Button>
-                </div>
-            </section>
-        </section>
+                </Link>
+            </div>
+        </AuthLayout>
     );
 }

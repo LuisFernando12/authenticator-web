@@ -16,7 +16,7 @@ export const Card = ({ title, subtitle, text, bottomText }: CardProps): React.Re
                 <p className="max-w-md text-base leading-relaxed text-muted sm:text-lg">{text}</p>
                 <div className="flex items-center gap-3">
                     <div className="h-2 w-2 rounded-full bg-accent"></div>
-                    <span className="text-sm text-[#a1a1a9] font-medium">Seus dados são protegidos em cada etapa</span>
+                    <span className="text-sm font-medium text-muted">Seus dados são protegidos em cada etapa</span>
                 </div>
             </div>
 

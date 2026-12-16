@@ -11,7 +11,8 @@ function Button({ className, variant = 'default', size = 'default', ...props }: 
     const buttonVariants = {
         variants: {
             variant: {
-                default: 'bg-accent text-background font-semibold hover:bg-accent-hover shadow-xs',
+                default:
+                    'bg-accent text-background font-semibold disabled:bg-accent-hover hover:bg-accent-hover shadow-xs',
                 secondary: 'bg-surface text-ink border-line font-semibold ',
                 outline:
                     'border-zinc-800 bg-zinc-950 text-zinc-300 hover:bg-zinc-900 hover:text-zinc-100 transition-colors',

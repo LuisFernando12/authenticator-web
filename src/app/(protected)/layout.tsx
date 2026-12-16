@@ -1,10 +1,8 @@
-'use client';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 
-export default function ProtectedLayout({ children }: { children: React.ReactNode }) {
-    // useEffect(() => {
-    //     (async () => {
-    //         await requireAuth();
-    //     })();
-    // }, []);
+export default async function ProtectedLayout({ children }: { children: React.ReactNode }) {
+    const cookieStore = await cookies();
+    if (!cookieStore.has('access_token')) redirect('/');
     return <>{children}</>;
 }

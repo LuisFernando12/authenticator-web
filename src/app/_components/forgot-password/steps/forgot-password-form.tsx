@@ -23,18 +23,28 @@ export function ForgotPasswordForm({ nextStep }: Props) {
                 form.reset();
                 nextStep(true);
             } catch (error) {
-                console.error(error);
+                toast.add({
+                    title: 'Não foi possível enviar o código',
+                    description: error instanceof Error ? error.message : 'Tente novamente em instantes.',
+                    type: 'error',
+                });
             }
         });
     };
     return (
         <>
-            <h1 className="text-xl font-bold font-mono text-zinc-100 text-center tracking-tight">Reset Password</h1>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="w-full px-8">
-                <FieldGroup>
+            <div className="mb-5">
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-[.14em] text-accent">Recuperar acesso</p>
+                <h1 className="text-3xl font-semibold tracking-tight text-ink">Redefina sua senha</h1>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                    Enviaremos um código para o e-mail associado à sua conta.
+                </p>
+            </div>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="w-full">
+                <FieldGroup className="p-0">
                     <Field>
-                        <FieldLabel htmlFor="fieldgroup-email" className="text-zinc-300 font-mono text-xs">
-                            Email
+                        <FieldLabel htmlFor="fieldgroup-email" className="text-xs font-medium text-muted">
+                            E-mail
                         </FieldLabel>
                         <TextField
                             id="fieldgroup-email"
@@ -45,12 +55,8 @@ export function ForgotPasswordForm({ nextStep }: Props) {
                         />
                     </Field>
                     <Field orientation="vertical" className="px-0 pt-2">
-                        <Button
-                            type="submit"
-                            disabled={transition}
-                            className="w-full font-semibold bg-zinc-100 text-zinc-900 hover:bg-zinc-200 transition-colors"
-                        >
-                            {transition ? 'Sending...' : 'Send Email'}
+                        <Button type="submit" disabled={transition} className="w-full">
+                            {transition ? 'Enviando...' : 'Enviar código'}
                         </Button>
                     </Field>
                 </FieldGroup>

@@ -1,7 +1,6 @@
 'use server';
 
 import api from '@/config/api';
-import { redirect } from 'next/navigation';
 import { OauthQueryParams } from './schemas/login.schema';
 
 export interface OauthLoginPayload {
@@ -9,7 +8,7 @@ export interface OauthLoginPayload {
     password: string;
     params: OauthQueryParams;
 }
-export const loginOauth = async ({ email, password, params }: OauthLoginPayload): Promise<void> => {
+export const loginOauth = async ({ email, password, params }: OauthLoginPayload): Promise<string | undefined> => {
     let targetUrl;
     try {
         const response = await api.post(
@@ -33,7 +32,5 @@ export const loginOauth = async ({ email, password, params }: OauthLoginPayload)
     } catch (error) {
         throw new Error('Email or password incorrect', { cause: error });
     }
-    if (targetUrl) {
-        return redirect(targetUrl);
-    }
+    return targetUrl;
 };

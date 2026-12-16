@@ -1,13 +1,18 @@
 import { Suspense } from 'react';
 import { AuthLayout } from '@/components/auth-layout';
+import { authStories } from '@/components/auth-stories';
 import { ForgotPasswordSteps } from '../_components/forgot-password/forgot-password-steps';
 
 export default function ForgotPassword(): React.ReactElement {
     return (
-        <AuthLayout>
-                <Suspense fallback={<div className="text-zinc-400 font-mono text-xs">Loading...</div>}>
-                    <ForgotPasswordSteps />
-                </Suspense>
-        </AuthLayout>
+        <Suspense
+            fallback={
+                <AuthLayout story={authStories.identity}>
+                    <div className="text-sm text-muted">Carregando…</div>
+                </AuthLayout>
+            }
+        >
+            <ForgotPasswordSteps />
+        </Suspense>
     );
 }

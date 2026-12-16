@@ -57,5 +57,5 @@ export async function registerUser(formState: FormState, formData: FormData): Pr
             message: 'Error to create user, please try again',
         };
     }
-    return redirect('/login');
+    return redirect('/register/verify');
 }

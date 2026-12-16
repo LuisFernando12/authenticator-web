@@ -43,7 +43,7 @@ export const MfaTOTPVerify = async (code: string) => {
         if (error instanceof AxiosError) {
             if (error.status === 401) {
                 cookiesStore.delete('mfa_access_token');
-                return redirect('/login');
+                return redirect('/');
             }
         }
         throw error;

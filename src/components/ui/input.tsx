@@ -42,12 +42,6 @@ export function TextField({ className, type, ...props }: React.ComponentProps<'i
     return type === 'password' ? (
         <InputPassword type={type} data-slot="input" className={cn(defaultClasses, className)} {...props} />
     ) : (
-        // <InputPrimitive
-        //     type={type}
-        //     data-slot="input"
-        //     className=""
-        //     {...props}
-        // />
         <InputPrimitive type={type} data-slot="input" className={cn(defaultClasses, className)} {...props} />
     );
 }

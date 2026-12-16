@@ -17,20 +17,11 @@ function ToastPortal({ ...props }: ToastPrimitive.Portal.Props) {
 }
 
 function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
-    const position = {
-        'top-left': 'top-0 left-0',
-        'top-center': 'top-0 left-1/2 -translate-x-1/2',
-        'top-right': 'top-0 right-0',
-        'bottom-left': 'bottom-0 left-0',
-        'bottom-center': 'bottom-0 left-1/2 -translate-x-1/2',
-        'bottom-right': 'bottom-0 right-0',
-    };
-    // 'pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full'
     return (
         <ToastPrimitive.Viewport
             data-slot="toast-viewport"
             className={cn(
-                'pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full',
+                'pointer-events-none fixed right-4 top-4 z-50 w-[calc(100vw-2rem)] max-w-[420px] outline-none sm:right-6 sm:top-6',
                 className,
             )}
             {...props}
@@ -43,13 +34,13 @@ function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
         <ToastPrimitive.Root
             data-slot="toast"
             className={cn(
-                'group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-2xl border bg-popover text-popover-foreground shadow-lg will-change-transform outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
-                '[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]',
-                'h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]',
+                'group/toast pointer-events-auto absolute right-0 top-0 z-[calc(1000-var(--toast-index))] w-full origin-top rounded-2xl border border-line bg-surface text-ink shadow-2xl will-change-transform outline-none select-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30',
+                '[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)+calc(var(--toast-index)*var(--gap))+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]',
+                'h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)+(var(--toast-index)*var(--peek))+(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]',
                 "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
                 'data-expanded:h-(--toast-height) data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]',
-                'data-limited:opacity-0 data-starting-style:[transform:translateY(150%)]',
-                '[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(150%)]',
+                'data-limited:opacity-0 data-starting-style:[transform:translateY(-150%)]',
+                '[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(-150%)]',
                 'data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]',
                 'data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]',
                 'data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]',
@@ -67,19 +58,17 @@ function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
 
 function ToastContent({ className, type, ...props }: ToastPrimitive.Content.Props & { type: string | undefined }) {
     const typeColorMap = {
-        success: 'border-green-500 dark:border-green-400',
-        error: 'border-red-500 dark:border-red-400',
-        warning: 'border-yellow-400 dark:border-yellow-400',
-        info: 'border-blue-400 dark:border-blue-400',
+        success: 'border-l-success',
+        error: 'border-l-danger',
+        warning: 'border-l-warning',
+        info: 'border-l-accent',
     };
-    const classesBorder =
-        'border-t-8 rounded-lg ' +
-        (type ? typeColorMap[type ? (type as keyof typeof typeColorMap) : 'info'] : 'border-gray-400');
+    const classesBorder = `border-l-4 ${typeColorMap[(type as keyof typeof typeColorMap) ?? 'info'] ?? 'border-l-accent'}`;
     return (
         <ToastPrimitive.Content
             data-slot="toast-content"
             className={cn(
-                'flex h-full items-center gap-3 border-gree overflow-hidden p-4 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-behind:opacity-0 data-expanded:opacity-100',
+                'flex h-full items-start gap-3 overflow-hidden rounded-2xl p-4 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-behind:opacity-0 data-expanded:opacity-100',
                 classesBorder,
                 className,
             )}
@@ -89,14 +78,20 @@ function ToastContent({ className, type, ...props }: ToastPrimitive.Content.Prop
 }
 
 function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props) {
-    return <ToastPrimitive.Title data-slot="toast-title" className={cn('text-sm font-medium', className)} {...props} />;
+    return (
+        <ToastPrimitive.Title
+            data-slot="toast-title"
+            className={cn('text-sm font-semibold text-ink', className)}
+            {...props}
+        />
+    );
 }
 
 function ToastDescription({ className, ...props }: ToastPrimitive.Description.Props) {
     return (
         <ToastPrimitive.Description
             data-slot="toast-description"
-            className={cn('text-sm text-muted-foreground', className)}
+            className={cn('text-xs leading-relaxed text-muted', className)}
             {...props}
         />
     );
@@ -126,10 +121,10 @@ function ToastClose({
     return (
         <ToastPrimitive.Close
             data-slot="toast-close"
-            aria-label="Close toast"
+            aria-label="Fechar notificação"
             render={render}
             className={cn(
-                "relative shrink-0 text-muted-foreground after:absolute after:-inset-2 after:content-[''] hover:text-foreground",
+                "relative shrink-0 text-muted after:absolute after:-inset-2 after:content-[''] hover:text-ink",
                 className,
             )}
             {...props}
@@ -143,23 +138,23 @@ function ToastIcon({ type }: { type: string | undefined }) {
     let icon: React.ReactNode = null;
 
     if (type === 'success') {
-        icon = <CircleCheckIcon aria-hidden="true" className=" text-green-400 " strokeWidth={3} />;
+        icon = <CircleCheckIcon aria-hidden="true" className="text-success" strokeWidth={2.5} />;
     }
 
     if (type === 'info') {
-        icon = <InfoIcon aria-hidden="true" />;
+        icon = <InfoIcon className="text-accent" aria-hidden="true" />;
     }
 
     if (type === 'warning') {
-        icon = <TriangleAlertIcon aria-hidden="true" />;
+        icon = <TriangleAlertIcon className="text-warning" aria-hidden="true" />;
     }
 
     if (type === 'error') {
-        icon = <OctagonXIcon className="text-destructive" aria-hidden="true" />;
+        icon = <OctagonXIcon className="text-danger" aria-hidden="true" />;
     }
 
     if (type === 'loading') {
-        icon = <Loader2Icon className="animate-spin" aria-hidden="true" />;
+        icon = <Loader2Icon className="animate-spin text-accent" aria-hidden="true" />;
     }
 
     if (!icon) {
