@@ -2,7 +2,7 @@ import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
 import { cn } from '@/lib/utils';
 type VariantType = 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'link';
-type SizeType = 'lg' | 'sm' | 'xs' | 'default';
+type SizeType = 'lg' | 'sm' | 'xs' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' | 'default';
 interface Props {
     variant?: VariantType;
     size?: SizeType;
@@ -26,6 +26,11 @@ function Button({ className, variant = 'default', size = 'default', ...props }: 
                 xs: 'h-6 gap-1 rounded-xs p-2 text-xs  ',
                 sm: 'h-7 gap-1 rounded-sm p-2.5 text-[0.8rem] ',
                 lg: 'h-12 gap-1.5 p-4',
+                icon: 'size-8',
+                'icon-xs':
+                    "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
+                'icon-sm': 'size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg',
+                'icon-lg': 'size-9',
             },
         },
     };
