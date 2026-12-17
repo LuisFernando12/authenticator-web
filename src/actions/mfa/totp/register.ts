@@ -1,5 +1,6 @@
 'use server';
 import api from '@/config/api';
+import { AxiosError } from 'axios';
 import { cookies } from 'next/headers';
 interface ITotpRegister {
     code: string;
@@ -11,7 +12,7 @@ export const MfaTotpRegister = async ({ code }: ITotpRegister) => {
         throw new Error('Access token not found');
     }
     try {
-        const response = await api.post(
+        await api.post(
             '/mfa/totp/register',
             {
                 code,
@@ -22,12 +23,8 @@ export const MfaTotpRegister = async ({ code }: ITotpRegister) => {
                 },
             },
         );
-
-        if (response.status !== 200) {
-            throw new Error('Failed to register TOTP', { cause: response });
-        }
     } catch (error) {
-        throw new Error((error instanceof Error && error.message) || 'Error to register TOTP', { cause: error });
+        throw new Error((error instanceof AxiosError && error.message) || 'Error to register TOTP', { cause: error });
     }
     return;
 };

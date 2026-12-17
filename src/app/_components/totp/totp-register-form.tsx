@@ -44,7 +44,7 @@ export const TOTPRegisterForm = (): React.ReactElement => {
             <Button type="submit" size="lg" className="w-full">
                 Confirmar e ativar TOTP
             </Button>
-            <span className="text-center text-xs text-muted">O código de configuração expira em 5 minutos.</span>
+            <span className="text-center text-xs text-muted">O código de configuração expira em 30 segundos.</span>
         </form>
     );
 };

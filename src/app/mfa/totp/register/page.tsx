@@ -9,7 +9,7 @@ import { RotateCw } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 export default function MFARegisterPage() {
-    const SECONDS_TO_EXPIRE_QR_CODE = 300;
+    const SECONDS_TO_EXPIRE_QR_CODE = 30;
     const navigate = useRouter();
     const [qrCode, setQrCode] = useState<string | null>(null);
     const expirationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
