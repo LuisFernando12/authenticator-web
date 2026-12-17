@@ -2,7 +2,7 @@ import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
 import { cn } from '@/lib/utils';
 type VariantType = 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'link';
-type SizeType = 'lg' | 'sm' | 'xs' | 'default';
+type SizeType = 'lg' | 'sm' | 'xs' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' | 'default';
 interface Props {
     variant?: VariantType;
     size?: SizeType;
