@@ -19,9 +19,10 @@ export interface SelectProps extends Omit<React.ComponentProps<'select'>, 'onCha
     type?: 'single' | 'multiple';
     value?: string | string[];
     className?: string;
+    chipClassName?: string;
     onChange?: (value: string | string[]) => void;
 }
-const MultipleSelect = ({ items, className, ...props }: Omit<SelectProps, 'type'>) => {
+const MultipleSelect = ({ items, className, chipClassName, ...props }: Omit<SelectProps, 'type'>) => {
     const anchor = useComboboxAnchor();
     return (
         <Combobox
@@ -37,7 +38,9 @@ const MultipleSelect = ({ items, className, ...props }: Omit<SelectProps, 'type'
                     {(values) => (
                         <React.Fragment>
                             {values.map((value: string) => (
-                                <ComboboxChip key={value}>{value}</ComboboxChip>
+                                <ComboboxChip key={value} className={chipClassName}>
+                                    {value}
+                                </ComboboxChip>
                             ))}
                             <ComboboxChipsInput className="w-full" />
                         </React.Fragment>
@@ -84,7 +87,13 @@ export const Select = ({ type = 'multiple', ...props }: SelectProps) => {
     const defaultClases =
         'h-10 w-full min-w-0 bg-zinc-950/80 rounded-lg border border-zinc-800 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus-visible:border-cyan-500/80 focus-visible:ring-1 focus-visible:ring-cyan-500/50 outline-none transition-all disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-red-500/80 aria-invalid:ring-1 aria-invalid:ring-red-500/30';
     return type === 'multiple' ? (
-        <MultipleSelect items={props.items} className={defaultClases} onChange={props.onChange} value={props.value} />
+        <MultipleSelect
+            items={props.items}
+            className={cn(defaultClases, props.className)}
+            chipClassName={props.chipClassName}
+            onChange={props.onChange}
+            value={props.value}
+        />
     ) : (
         <SingleSelect items={props.items} className={defaultClases} onChange={props.onChange} value={props.value} />
     );

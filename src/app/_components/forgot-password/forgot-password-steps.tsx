@@ -1,19 +1,16 @@
 'use client';
 
-import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
+import { AuthLayout } from '@/components/auth-layout';
+import { authStories } from '@/components/auth-stories';
 import { ForgotPasswordForm } from './steps/forgot-password-form';
 import { NewPasswordForm } from './steps/new-password-form';
 import { FormOTP } from './steps/otp-form';
 type Steps = 'email' | 'code' | 'new-password';
 export function ForgotPasswordSteps(): React.ReactElement {
-    const searchParams = useSearchParams();
-    const stepParam = searchParams.get('step') as Steps | null;
-    const [step, setNextStep] = useState<Steps>(stepParam || 'email');
+    const [step, setNextStep] = useState<Steps>('email');
     const [otpCode, setOtpCode] = useState<number>(0);
     const nextStep = (step: Steps) => {
-        const params = new URLSearchParams(searchParams.toString());
-        params.set('step', step);
         setNextStep(step);
     };
     const renderStep = () => {
@@ -35,5 +32,7 @@ export function ForgotPasswordSteps(): React.ReactElement {
                 return <ForgotPasswordForm nextStep={(value) => value && nextStep('code')} />;
         }
     };
-    return renderStep();
+    const story = step === 'email' ? authStories.identity : authStories.passwordRecovery;
+
+    return <AuthLayout story={story}>{renderStep()}</AuthLayout>;
 }

@@ -1,104 +1,69 @@
 'use client';
-import { Button, Field, Input } from '@/components';
-import { toast } from '@/components/ui/toast';
-import React, { useEffect } from 'react';
-import z from 'zod';
 
-const OTPSchema = z.object({
-    otp1: z.number().min(0).max(9),
-    otp2: z.number().min(0).max(9),
-    otp3: z.number().min(0).max(9),
-    otp4: z.number().min(0).max(9),
-    otp5: z.number().min(0).max(9),
-    otp6: z.number().min(0).max(9),
-});
-type TypeOTP = z.infer<typeof OTPSchema>;
+import { Button } from '@/components';
+import React, { useEffect, useRef, useState } from 'react';
+
 interface FormOTPProps {
     sendOtp: (code: number) => void;
 }
+
 export function FormOTP({ sendOtp }: FormOTPProps) {
-    const [otp, setOtp] = React.useState<TypeOTP>({
-        otp1: 0,
-        otp2: 0,
-        otp3: 0,
-        otp4: 0,
-        otp5: 0,
-        otp6: 0,
-    });
-    const disableButton = Object.values(otp).some((value) => value === 0);
-    const inputChange = ({ target }: React.ChangeEvent<HTMLInputElement>): void => {
-        if (target.getAttribute('aria-invalid') === 'true') {
-            target.setAttribute('aria-invalid', 'false');
-        }
+    const [otp, setOtp] = useState<string[]>(Array(6).fill(''));
+    const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
 
-        if (!target.dataset.otpId) {
-            toast.add({ type: 'error', description: 'otp id not found', title: 'Error' });
-            return;
-        }
-        if (target.value !== '') {
-            const regex = /^[0-9\b]+$/;
-            if (!regex.test(target.value)) {
-                target.setAttribute('aria-invalid', 'true');
-                return;
-            }
-        }
-        const otpIndex = parseInt(target.dataset.otpId);
+    useEffect(() => inputRefs.current[0]?.focus(), []);
 
-        setOtp({ ...otp, ['otp' + otpIndex]: parseInt(target.value) });
-
-        if (target.value === '' && otpIndex > 1) {
-            const previousInput = document.querySelector(`[data-otp-id="${otpIndex - 1}"]`) as HTMLInputElement;
-            previousInput.focus();
-            return;
-        }
-
-        if (otpIndex < 6) {
-            const nextInput = document.querySelector(`[data-otp-id="${otpIndex + 1}"]`) as HTMLInputElement;
-            nextInput.focus();
-        }
+    const updateDigit = (index: number, value: string) => {
+        const digits = value.replace(/\D/g, '').slice(-1);
+        setOtp((current) => current.map((digit, itemIndex) => (itemIndex === index ? digits : digit)));
+        if (digits && index < 5) inputRefs.current[index + 1]?.focus();
     };
-    const formatCode = (otp: TypeOTP) => {
-        return parseInt(`${otp.otp1}${otp.otp2}${otp.otp3}${otp.otp4}${otp.otp5}${otp.otp6}`);
+
+    const handlePaste = (event: React.ClipboardEvent<HTMLInputElement>) => {
+        event.preventDefault();
+        const digits = event.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6).split('');
+        setOtp((current) => current.map((_, index) => digits[index] ?? ''));
+        inputRefs.current[Math.min(digits.length, 5)]?.focus();
     };
-    const onSubmit = () => {
-        if (!OTPSchema.safeParse(otp).success) {
-            toast.add({ type: 'error', description: 'Invalid OTP', title: 'Error' });
-            return;
-        }
-        sendOtp(formatCode(otp));
+
+    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        if (otp.every(Boolean)) sendOtp(Number(otp.join('')));
     };
-    useEffect(() => {
-        const firstInput = document.querySelector(`[data-otp-id="1"]`) as HTMLInputElement;
-        firstInput.focus();
-    }, []);
+
     return (
-        <>
-            <h1 className="text-xl font-bold font-mono text-zinc-100 text-center tracking-tight">Code</h1>
-            <form onSubmit={onSubmit} className="w-full px-8">
-                <div className="flex flex-col gap-4">
-                    <div className="flex gap-2 w-full justify-center">
-                        {Array.from({ length: 6 }).map((_, index) => (
-                            <Input
-                                className="w-11 h-12 text-center text-xl font-mono font-bold bg-zinc-950 border-zinc-800 text-zinc-100 focus:border-cyan-500"
-                                data-otp-id={index + 1}
-                                key={index}
-                                maxLength={1}
-                                type="text"
-                                onChange={inputChange}
-                            />
-                        ))}
-                    </div>
-                    <Field orientation="vertical" className="px-0 h-10 mt-2">
-                        <Button
-                            type="submit"
-                            className="w-full font-semibold bg-zinc-100 text-zinc-900 hover:bg-zinc-200 transition-colors"
-                            disabled={disableButton}
-                        >
-                            Send Code
-                        </Button>
-                    </Field>
-                </div>
-            </form>
-        </>
+        <form onSubmit={handleSubmit} className="w-full">
+            <div className="mb-5">
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-[.14em] text-accent">
+                    Verificação de segurança
+                </p>
+                <h1 className="text-3xl font-semibold tracking-tight text-ink">Digite o código</h1>
+                <p className="mt-2 text-sm text-muted">Informe os seis dígitos enviados para o seu e-mail.</p>
+            </div>
+            <div className="mb-5 flex gap-2">
+                {otp.map((digit, index) => (
+                    <input
+                        ref={(element) => {
+                            inputRefs.current[index] = element;
+                        }}
+                        key={index}
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete={index === 0 ? 'one-time-code' : 'off'}
+                        aria-label={`Dígito ${index + 1}`}
+                        className="h-16 min-w-0 flex-1 rounded-xl border border-line bg-surface text-center text-xl font-semibold text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+                        value={digit}
+                        onChange={(event) => updateDigit(index, event.target.value)}
+                        onPaste={handlePaste}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Backspace' && !digit && index > 0) inputRefs.current[index - 1]?.focus();
+                        }}
+                    />
+                ))}
+            </div>
+            <Button type="submit" className="w-full" size="lg" disabled={!otp.every(Boolean)}>
+                Verificar código
+            </Button>
+        </form>
     );
 }

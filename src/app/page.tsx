@@ -1,34 +1,11 @@
-import {
-    ArchitectureSection,
-    Capabilities,
-    DeveloperSection,
-    FinalCTA,
-    Footer,
-    Hero,
-    Navbar,
-    OAuthSection,
-    SecuritySection,
-    TrustSection,
-} from '@/app/_components/landing';
-import { LanguageProvider } from '@/app/_components/landing/LanguageContext';
+import { LoginForm } from '@/app/_components/login-form';
+import { AuthLayout } from '@/components/auth-layout';
+import { authStories } from '@/components/auth-stories';
 
-export default function Home() {
+export default async function Home() {
     return (
-        <LanguageProvider>
-            <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col font-sans selection:bg-zinc-800 selection:text-zinc-100">
-                <Navbar />
-                <main className="flex-1">
-                    <Hero />
-                    <Capabilities />
-                    <DeveloperSection />
-                    <OAuthSection />
-                    <SecuritySection />
-                    <ArchitectureSection />
-                    <TrustSection />
-                    <FinalCTA />
-                </main>
-                <Footer />
-            </div>
-        </LanguageProvider>
+        <AuthLayout story={authStories.identity}>
+            <LoginForm type="default" />
+        </AuthLayout>
     );
 }

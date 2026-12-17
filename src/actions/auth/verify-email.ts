@@ -1,3 +1,5 @@
+'use server';
+
 import api from '../../config/api';
 
 export const verifyEmail = async (token: string): Promise<void> => {
